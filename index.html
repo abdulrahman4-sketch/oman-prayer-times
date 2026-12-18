@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مواقيت الصلاة - عُمان</title>
+<meta name="claude:search" content="تطبيق ويب لمواقيت الصلاة في سلطنة عمان من جداول التقويم العماني، يحدد الولاية من موقع الهاتف ويعرض أوقات الأذان والعد التنازلي للأذان والإقامة. يضبط المستخدم وقت الإقامة لكل صلاة ثابتاً أو بعد الأذان بدقائق. واجهة عربية بحلقة عد تنازلي على شريط أحمر وقائمة الصلوات الست، ويمكن إضافته إلى الشاشة الرئيسية للآيفون. Prayer times, adhan and iqama countdown, Oman.">
+<meta name="theme-color" content="#7d1420">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مواقيت">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--hero:#7d1420;--hero2:#5e0e18;--on:#fff;--acc:#f3b23a;--bg:#f6f4f1;--card:#fff;--ink:#1d1a18;--mut:#6b625c;--line:#e7e1db;--soft:#f1ece6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--hero:#5a0d16;--hero2:#3f0910;--bg:#141112;--card:#1d191a;--ink:#f3eeea;--mut:#a89e97;--line:#2e2829;--soft:#272223}}
+:root[data-theme=dark]{color-scheme:dark;--hero:#5a0d16;--hero2:#3f0910;--bg:#141112;--card:#1d191a;--ink:#f3eeea;--mut:#a89e97;--line:#2e2829;--soft:#272223}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+
+header{background:var(--hero);color:var(--on);padding:calc(env(safe-area-inset-top) + 12px) max(16px,env(safe-area-inset-right)) 26px max(16px,env(safe-area-inset-left))}
+.wrap{max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px}
+#locBtn{flex:1;display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border:0;border-radius:14px;background:rgba(255,255,255,.12);text-align:start}
+#locBtn svg{flex:none}
+#locName{display:block;font-weight:700;font-size:18px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#locSub{display:block;font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{flex:none;width:48px;height:48px;border:0;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.dates{display:flex;justify-content:space-between;gap:12px;margin:14px 2px 0;font-size:14px;opacity:.92;flex-wrap:wrap}
+
+.dial{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:18px auto 4px}
+.dial svg{width:100%;height:100%}
+.dial circle{fill:none;stroke-width:9}
+#trk{stroke:rgba(255,255,255,.16)}
+#arc{stroke:var(--acc);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .6s linear}
+.mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16%}
+#lbl{font-size:15px;opacity:.9}
+#cd{font-size:clamp(40px,13vw,54px);font-weight:700;line-height:1.05;margin:4px 0 6px;letter-spacing:.5px}
+#sub{font-size:14px;opacity:.9}
+.dial.iq #arc{stroke:#fff}
+.dial.iq #lbl{color:var(--acc);opacity:1;font-weight:600}
+#iqLine{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:14px}
+.pill b{font-weight:700}
+
+main{padding:0 max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#list{list-style:none;margin:-14px auto 0;padding:6px 0;background:var(--card);border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.08);max-width:560px}
+#list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:12px 18px;border-bottom:1px solid var(--line);position:relative}
+#list li:last-child{border-bottom:0}
+#list .n{font-weight:600;font-size:17px}
+#list .t{font-weight:700;font-size:20px;text-align:end}
+#list .q{font-size:13px;color:var(--mut)}
+#list .r{font-size:13px;color:var(--mut);text-align:end}
+#list li.next{background:var(--soft)}
+#list li.next::before{content:"";position:absolute;inset-block:10px;inset-inline-start:0;width:4px;border-radius:0 4px 4px 0;background:var(--acc)}
+#list li.next .r{color:var(--hero);font-weight:700}
+:root[data-theme=dark] #list li.next .r{color:var(--acc)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #list li.next .r{color:var(--acc)}}
+#list li.past{color:var(--mut)}
+#list li.cap{padding:10px 18px 0;border-bottom:0}
+#list li.sr .n,#list li.sr .t{font-weight:500}
+
+.note{max-width:560px;margin:14px auto 0;font-size:13px;color:var(--mut);text-align:center}
+#install{max-width:560px;margin:16px auto 0;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:none}
+#install h3{margin:0 0 6px;font-size:16px}
+#install ol{margin:0;padding-inline-start:20px;font-size:14px}
+#install .x{float:inline-end;border:0;background:none;color:var(--mut);min-height:32px;padding:0 4px}
+
+dialog{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:88vh;border-radius:22px 22px 0 0;background:var(--card);color:var(--ink)}
+@media(min-width:620px){dialog{margin:auto;max-width:560px;border-radius:22px}}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.sh{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--card);border-bottom:1px solid var(--line)}
+.sh h2{margin:0;font-size:19px}
+.close{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--soft);font-weight:600}
+.sb{padding:8px 18px calc(22px + env(safe-area-inset-bottom))}
+.sec{margin:18px 0 6px;font-size:14px;font-weight:700;color:var(--mut)}
+.iqr{display:grid;grid-template-columns:3.6em minmax(0,1fr) 6.8em;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.iqr .n{font-weight:600}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{flex:1;min-height:40px;border:0;border-radius:10px;background:none;font-size:14px;padding:0 6px}
+.seg button[aria-pressed=true]{background:var(--card);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.fld{display:flex;align-items:center;gap:6px}
+.fld input{width:100%;min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;text-align:center}
+.fld span{font-size:13px;color:var(--mut);flex:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
+.about{font-size:13px;color:var(--mut);margin-top:14px}
+
+#q{width:100%;min-height:46px;margin:10px 0 4px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-size:16px}
+#autoBtn{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;margin-top:8px;padding:8px 14px;border:0;border-radius:14px;background:var(--hero);color:#fff;font-weight:600;text-align:start}
+#geoMsg{font-size:13px;color:var(--mut);margin:6px 2px 0}
+.gv{margin:16px 0 4px;font-size:13px;font-weight:700;color:var(--mut)}
+.wl{display:flex;flex-wrap:wrap;gap:8px}
+.wl button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:15px}
+.wl button[aria-current=true]{background:var(--hero);border-color:var(--hero);color:#fff;font-weight:600}
+
+#toast{position:fixed;inset-inline:16px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:12px 16px;border-radius:14px;background:#1d1a18;color:#fff;font-size:15px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(12px);transition:.3s;pointer-events:none}
+#toast.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){#arc,#toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <button id="locBtn" type="button" aria-label="تغيير الولاية">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <span><span id="locName">جارٍ تحديد الموقع…</span><span id="locSub">ولاية · محافظة</span></span>
+      </button>
+      <button id="setBtn" class="ib" type="button" aria-label="الإعدادات">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+    <div class="dates"><span id="greg"></span><span id="hij"></span></div>
+    <div class="dial" id="dial">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle id="trk" cx="100" cy="100" r="90"/><circle id="arc" cx="100" cy="100" r="90"/></svg>
+      <div class="mid" role="timer" aria-live="off">
+        <div id="lbl">المتبقي على الأذان</div>
+        <div id="cd" class="num">--:--:--</div>
+        <div id="sub"></div>
+      </div>
+    </div>
+    <div id="iqLine"></div>
+  </div>
+</header>
+
+<main>
+  <ul id="list" aria-label="مواقيت اليوم"></ul>
+  <p class="note" id="note"></p>
+  <section id="install" aria-label="التثبيت على الشاشة الرئيسية">
+    <button class="x" id="instX" type="button" aria-label="إخفاء">إخفاء</button>
+    <h3>أضِف التطبيق إلى الشاشة الرئيسية</h3>
+    <ol>
+      <li>افتح هذا الرابط في متصفح Safari.</li>
+      <li>اضغط زر المشاركة (المربع والسهم للأعلى).</li>
+      <li>اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</li>
+    </ol>
+  </section>
+</main>
+
+<dialog id="locDlg" aria-labelledby="locT">
+  <div class="sh"><h2 id="locT">اختر الولاية</h2><button class="close" type="button" data-close>تم</button></div>
+  <div class="sb">
+    <button id="autoBtn" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+      <span>تحديد الولاية تلقائياً من موقعي</span>
+    </button>
+    <p id="geoMsg"></p>
+    <input id="q" type="search" placeholder="ابحث عن ولاية…" autocomplete="off" aria-label="بحث عن ولاية">
+    <div id="wlist"></div>
+  </div>
+</dialog>
+
+<dialog id="setDlg" aria-labelledby="setT">
+  <div class="sh"><h2 id="setT">الإعدادات</h2><button class="close" type="button" data-close>تم</button></div>
+  <div class="sb">
+    <div class="sec">وقت الإقامة</div>
+    <div id="iqSet"></div>
+    <div class="sec">العرض</div>
+    <div class="row"><label for="fmt">نظام الساعة</label>
+      <select id="fmt"><option value="12">12 ساعة (ص / م)</option><option value="24">24 ساعة</option></select></div>
+    <div class="row"><label for="hadj">تعديل التاريخ الهجري</label>
+      <select id="hadj"><option value="-2">−2 يوم</option><option value="-1">−1 يوم</option><option value="0">بدون تعديل</option><option value="1">+1 يوم</option><option value="2">+2 يوم</option></select></div>
+    <p class="about" id="about"></p>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="wilayat.js"></script>
+<script src="places.js"></script>
+<script src="praytimes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
